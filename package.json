@@ -1,0 +1,21 @@
+{
+  "name": "wildhorionsrestapi",
+  "version": "1.0.0",
+  "description": "a dataset of the planets most interesting places",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adityaapraveen/Wild-Horizons.git"
+  },
+  "author": "Aditya Praveen",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/adityaapraveen/Wild-Horizons/issues"
+  },
+  "homepage": "https://github.com/adityaapraveen/Wild-Horizons#readme"
+}
