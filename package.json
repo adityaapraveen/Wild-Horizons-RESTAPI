@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/adityaapraveen/Wild-Horizons/issues"
   },
-  "homepage": "https://github.com/adityaapraveen/Wild-Horizons#readme"
+  "homepage": "https://github.com/adityaapraveen/Wild-Horizons#readme",
+  "engines": {
+    "node": "18.x"
+  }
 }

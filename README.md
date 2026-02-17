@@ -25,7 +25,7 @@ A vanilla Node.js REST API built from scratch that showcases the world's most fa
 
 **Wild Horizons** is a RESTful API that serves data about incredible travel destinations from around the world, including locations like the Waitomo Glowworm Caves, The Door to Hell, and the Underwater Waterfall. The API supports multiple filtering mechanisms to help users find destinations based on their preferences.
 
-This project is built entirely using **vanilla Node.js**—meaning we use only the built-in `http` module and no external frameworks like Express or Fastify. This approach provides excellent learning value as it exposes the fundamental concepts of web servers and HTTP request/response handling.
+This project is built entirely using **vanilla Node.js**—meaning I used only the built-in `http` module and no external frameworks like Express or Fastify. This approach provided excellent learning value as it exposed the fundamental concepts of web servers and HTTP request/response handling.
 
 ### What Makes This Project Special?
 
@@ -33,13 +33,13 @@ This project is built entirely using **vanilla Node.js**—meaning we use only t
 - **Clean Architecture**: Separated concerns with modular utility functions
 - **Multiple Filtering Options**: Path parameters and query parameters for flexible data retrieval
 - **CORS Enabled**: Configured to accept requests from different origins
-- **Educational Focus**: Every concept is explained to help you learn REST API development
+- **Educational Focus**: Every concept is documented to show what I learnt in REST API development
 
 ---
 
 ## Learning Objectives
 
-By studying this project, I understood:
+Through building this project, I learnt:
 
 1. **HTTP Server Basics** - How to create a server using Node.js's `http.createServer()`
 2. **Request Parsing** - How to extract and parse URL path segments and query parameters
@@ -64,12 +64,12 @@ By studying this project, I understood:
 
 ### Why Vanilla Node.js?
 
-Learning REST APIs with vanilla Node.js helps you:
+Building REST APIs with vanilla Node.js helped me:
 - Understand the **why** behind frameworks
 - Grasp HTTP fundamentals without abstractions
 - Write more efficient code when frameworks aren't needed
 - Debug issues more effectively
-- Appreciate what frameworks do for you
+- Appreciate what frameworks do
 
 ---
  
@@ -467,12 +467,12 @@ Every HTTP request follows this pattern:
 Client Request → Server receives → Server processes → Server responds → Client receives
 ```
 
-In this project:
-- Client sends GET request to `/api?continent=Asia`
-- Server receives and parses the URL
-- Server filters the data based on query parameters
-- Server sends JSON response with matching destinations
-- Client receives and displays the data
+In this project, I learnt:
+- How client sends GET request to `/api?continent=Asia`
+- How server receives and parses the URL
+- How server filters the data based on query parameters
+- How server sends JSON response with matching destinations
+- How client receives and displays the data
 
 ---
 
@@ -486,7 +486,7 @@ In this project:
 | Function | `getDataByPathParams()` | `getDataByQueryParams()` |
 | Standard | RESTful convention for resources | Standard for complex filtering |
 
-**Learning Point:** Both achieve the same goal but with different semantics and use cases.
+**What I learnt:** Both achieve the same goal but with different semantics and use cases.
 
 ---
 
@@ -545,12 +545,20 @@ Found a bug or want to improve the project? Feel free to:
 
 ## Conclusion
 
-This project demonstrates that you don't need frameworks to build powerful APIs. By understanding the fundamentals, you gain the knowledge to:
+This project demonstrated that you don't need frameworks to build powerful APIs. Through building it, I gained knowledge to:
 
 - Appreciate what frameworks provide
 - Debug issues more effectively
 - Build optimized solutions
 - Learn new frameworks faster
 - Contribute to open-source projects
+
+**My Next Steps:**
+- Extend this project with the suggested features
+- Build another vanilla Node.js project
+- Learn an API framework like Express or Fastify
+- Deploy this API to the cloud
+
+Happy coding! 🚀
 
 

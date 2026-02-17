@@ -4,43 +4,55 @@ import { sendJSONResponse } from './utils/sendJSONResponse.js'
 import { getDataByPathParams } from './utils/getDataByPathParams.js'
 import { getDataByQueryParams } from './utils/getDataByQueryParams.js'
 
-const PORT = 8000
+const PORT = process.env.PORT || 8000
 
 const server = http.createServer(async (req, res) => {
-  const destinations = await getDataFromDB()
+    const destinations = await getDataFromDB()
 
-  const urlObj = new URL(req.url, `http://${req.headers.host}`)
+    const urlObj = new URL(req.url, `http://${req.headers.host}`)
 
-  const queryObj = Object.fromEntries(urlObj.searchParams)
+    const queryObj = Object.fromEntries(urlObj.searchParams)
 
-  if (urlObj.pathname === '/api' && req.method === 'GET') {
-    
-    let filteredData = getDataByQueryParams(destinations, queryObj)
-    sendJSONResponse(res, 200, filteredData)
+    if (urlObj.pathname === '/api' && req.method === 'GET') {
 
-  } else if (req.url.startsWith('/api/continent') && req.method === 'GET') {
+        let filteredData = getDataByQueryParams(destinations, queryObj)
+        sendJSONResponse(res, 200, filteredData)
 
-    const continent = req.url.split('/').pop()
-    const filteredData = getDataByPathParams(destinations, 'continent', continent)
-    sendJSONResponse(res, 200, filteredData)
+    } else if (req.url.startsWith('/api/continent') && req.method === 'GET') {
 
-  } else if (req.url.startsWith('/api/country') && req.method === 'GET') {
+        const continent = req.url.split('/').pop()
+        const filteredData = getDataByPathParams(destinations, 'continent', continent)
+        sendJSONResponse(res, 200, filteredData)
 
-    const country = req.url.split('/').pop()
-    const filteredData = getDataByPathParams(destinations, 'country', country)
-    sendJSONResponse(res, 200, filteredData)
+    } else if (req.url.startsWith('/api/country') && req.method === 'GET') {
 
-  } 
-  
-  else {
+        const country = req.url.split('/').pop()
+        const filteredData = getDataByPathParams(destinations, 'country', country)
+        sendJSONResponse(res, 200, filteredData)
 
-    res.setHeader('Content-Type', 'application/json')
-    sendJSONResponse(res, 404, ({
-      error: "not found",
-      message: "The requested route does not exist"
-    }))   
+    }
 
-  }
+    else {
+
+        res.setHeader('Content-Type', 'application/json')
+        sendJSONResponse(res, 404, ({
+            error: "not found",
+            message: "The requested route does not exist"
+        }))
+
+    }
 })
 
-server.listen(PORT, () => console.log(`Connected on port: ${PORT}`))
+server.listen(PORT, () => {
+    console.log(`[${new Date().toISOString()}] Server running on port: ${PORT}`)
+    console.log(`[${new Date().toISOString()}] Environment: ${process.env.NODE_ENV || 'development'}`)
+})
+
+// Graceful shutdown handling
+process.on('SIGTERM', () => {
+    console.log('[SIGTERM] Server shutting down gracefully...')
+    server.close(() => {
+        console.log('[INFO] Server closed')
+        process.exit(0)
+    })
+})
